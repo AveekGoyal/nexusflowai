@@ -271,7 +271,6 @@ export function WorkflowBuilder({ workflow, agents, onAgentsUpdated, onBack, onS
     setNodes(buildNodes(graphDefinition, agentsById));
     setEdges(buildEdges(graphDefinition));
     setWorkflowName(workflow?.name || "Untitled Workflow");
-    setIsActive(workflow?.status === "active");
   }, [agentsById, graphDefinition]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {

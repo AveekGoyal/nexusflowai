@@ -309,7 +309,7 @@ export default function HomePage() {
       ) : currentView === "builder" ? (
         <WorkflowBuilder
           agents={agents}
-          onBack={() => navigate("home")}
+          onBack={() => { getWorkflows().then(setWorkflows).catch(console.error); navigate("home"); }}
           onCreateAgent={handleCreateAgent}
           onDeleteAgent={handleDeleteAgent}
           onSaveAgent={handleSaveAgent}
