@@ -1,0 +1,73 @@
+{
+  "builtin": [
+    {
+      "id": "tpl-pitch",
+      "name": "Pitch Deck Analyzer",
+      "description": "Analyzes startup pitch decks from an investor's perspective using PDF extraction, parallel section analysis, and final synthesis.",
+      "agent_count": 11,
+      "tags": ["PDF Parser", "Telegram", "Parallel Agents"],
+      "graph_definition": {
+        "entry_node": "coordinator",
+        "nodes": [
+          { "id": "coordinator", "agent_id": "agt-coordinator", "position": { "x": 60, "y": 250 } },
+          { "id": "extractor", "agent_id": "agt-extractor", "position": { "x": 390, "y": 250 } },
+          { "id": "problem_analyst", "agent_id": "agt-problem", "position": { "x": 1045, "y": -154 } },
+          { "id": "solution_analyst", "agent_id": "agt-solution", "position": { "x": 1036, "y": 64 } },
+          { "id": "market_analyst", "agent_id": "agt-market", "position": { "x": 1037, "y": 252 } },
+          { "id": "business_model_analyst", "agent_id": "agt-business-model", "position": { "x": 1029, "y": 448 } },
+          { "id": "gtm_analyst", "agent_id": "agt-gtm", "position": { "x": 1023, "y": 634 } },
+          { "id": "competition_analyst", "agent_id": "agt-competition", "position": { "x": 1018, "y": 826 } },
+          { "id": "team_analyst", "agent_id": "agt-team", "position": { "x": 1015, "y": 1012 } },
+          { "id": "traction_analyst", "agent_id": "agt-traction", "position": { "x": 1012, "y": 1179 } },
+          { "id": "aggregator", "agent_id": "agt-aggregator", "position": { "x": 1703, "y": 449 }, "wait_for": ["problem_analyst", "solution_analyst", "market_analyst", "business_model_analyst", "gtm_analyst", "competition_analyst", "team_analyst", "traction_analyst"] }
+        ],
+        "edges": [
+          { "id": "edge-coordinator-extractor", "from": "coordinator", "to": "extractor", "condition": { "type": "always" }, "execution": "sequential" },
+          { "id": "edge-extractor-problem", "from": "extractor", "to": "problem_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+          { "id": "edge-extractor-solution", "from": "extractor", "to": "solution_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+          { "id": "edge-extractor-market", "from": "extractor", "to": "market_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+          { "id": "edge-extractor-business-model", "from": "extractor", "to": "business_model_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+          { "id": "edge-extractor-gtm", "from": "extractor", "to": "gtm_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+          { "id": "edge-extractor-competition", "from": "extractor", "to": "competition_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+          { "id": "edge-extractor-team", "from": "extractor", "to": "team_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+          { "id": "edge-extractor-traction", "from": "extractor", "to": "traction_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+          { "id": "edge-analysts-aggregator", "from": "traction_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+          { "id": "edge-aggregator-end", "from": "aggregator", "to": "END", "condition": { "type": "always" }, "execution": "sequential" }
+        ]
+      }
+    },
+    {
+      "id": "tpl-study",
+      "name": "Study Assistant",
+      "description": "Answers from uploaded study material, then a Learning Coach turns the Tutor draft into a student-friendly final response.",
+      "agent_count": 2,
+      "tags": ["RAG", "Knowledge Base", "Learning Coach"],
+      "graph_definition": {
+        "entry_node": "tutor",
+        "nodes": [
+          { "id": "tutor", "agent_id": "agt-tutor", "position": { "x": 120, "y": 220 } },
+          { "id": "learning_coach", "agent_id": "agt-learning-coach", "position": { "x": 697, "y": 224 } }
+        ],
+        "edges": [
+          { "id": "edge-tutor-coach", "from": "tutor", "to": "learning_coach", "condition": { "type": "always" }, "execution": "sequential" },
+          { "id": "edge-coach-end", "from": "learning_coach", "to": "END", "condition": { "type": "always" }, "execution": "sequential" }
+        ]
+      }
+    }
+  ],
+  "user": [
+    {
+      "id": "tpl-support",
+      "name": "Customer Support Triage",
+      "description": "Routes support messages through classifier, policy lookup, and response drafting agents.",
+      "agent_count": 3,
+      "tags": ["Support", "Routing", "Telegram"],
+      "graph_definition": {
+        "entry_node": "triage",
+        "nodes": [],
+        "edges": []
+      },
+      "saved_at": "2026-05-23T14:20:00Z"
+    }
+  ]
+}

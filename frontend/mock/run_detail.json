@@ -1,0 +1,90 @@
+{
+  "id": "run-001",
+  "workflow_id": "wf-pitch",
+  "status": "completed",
+  "triggered_by": "telegram",
+  "started_at": "2026-05-25T16:55:44Z",
+  "ended_at": "2026-05-25T16:58:00Z",
+  "duration": "2m 16s",
+
+  "timeline": [
+    { "agent": "Coordinator",             "type": "sequential", "started_ms": 0,      "ended_ms": 1200   },
+    { "agent": "Extractor",               "type": "sequential", "started_ms": 1200,   "ended_ms": 18000  },
+    { "agent": "Problem Analyst",         "type": "parallel",   "started_ms": 18000,  "ended_ms": 57200  },
+    { "agent": "Solution Analyst",        "type": "parallel",   "started_ms": 18100,  "ended_ms": 55400  },
+    { "agent": "Market Analyst",          "type": "parallel",   "started_ms": 18100,  "ended_ms": 58800  },
+    { "agent": "Business Model Analyst",  "type": "parallel",   "started_ms": 18200,  "ended_ms": 57000  },
+    { "agent": "GTM Analyst",             "type": "parallel",   "started_ms": 18200,  "ended_ms": 55600  },
+    { "agent": "Competition Analyst",     "type": "parallel",   "started_ms": 18300,  "ended_ms": 59200  },
+    { "agent": "Team Analyst",            "type": "parallel",   "started_ms": 18300,  "ended_ms": 53800  },
+    { "agent": "Traction Analyst",        "type": "parallel",   "started_ms": 18400,  "ended_ms": 54400  },
+    { "agent": "Aggregator",              "type": "sequential", "started_ms": 63000,  "ended_ms": 134200 }
+  ],
+
+  "logs": [
+    { "id": "l-01", "type": "workflow_started",  "ts": "2026-05-25T16:55:44Z", "message": "Workflow triggered via Telegram · TechStartup_v3.pdf attached" },
+    { "id": "l-02", "type": "agent_started",     "ts": "2026-05-25T16:55:44Z", "agent": "Coordinator",            "message": "Processing incoming message and attachment" },
+    { "id": "l-03", "type": "agent_completed",   "ts": "2026-05-25T16:55:45Z", "agent": "Coordinator",            "duration_ms": 234,  "message": "Routing file to Extractor for structured parsing" },
+    { "id": "l-04", "type": "agent_started",     "ts": "2026-05-25T16:55:45Z", "agent": "Extractor",              "message": "Starting PDF extraction" },
+    { "id": "l-05", "type": "tool_called",        "ts": "2026-05-25T16:55:46Z", "agent": "Extractor", "tool": "pdf_parser", "message": "PDF Parser · TechStartup_v3.pdf · 18 slides detected" },
+    { "id": "l-06", "type": "agent_completed",   "ts": "2026-05-25T16:56:02Z", "agent": "Extractor",              "duration_ms": 1840, "message": "Extracted problem, solution, market, traction, team, financials, competition sections" },
+    { "id": "l-07", "type": "parallel_fan_out",  "ts": "2026-05-25T16:56:02Z",                                    "message": "Fan-out · 8 analysts dispatched in parallel" },
+    { "id": "l-08", "type": "agent_started",     "ts": "2026-05-25T16:56:02Z", "agent": "Problem Analyst",        "message": "Evaluating problem statement, pain severity, and validation" },
+    { "id": "l-09", "type": "agent_started",     "ts": "2026-05-25T16:56:02Z", "agent": "Solution Analyst",       "message": "Evaluating solution clarity and technical feasibility" },
+    { "id": "l-10", "type": "agent_started",     "ts": "2026-05-25T16:56:03Z", "agent": "Market Analyst",         "message": "Evaluating TAM/SAM/SOM and methodology" },
+    { "id": "l-11", "type": "agent_started",     "ts": "2026-05-25T16:56:03Z", "agent": "Business Model Analyst", "message": "Evaluating revenue model and unit economics" },
+    { "id": "l-12", "type": "agent_started",     "ts": "2026-05-25T16:56:03Z", "agent": "GTM Analyst",            "message": "Evaluating go-to-market strategy and channels" },
+    { "id": "l-13", "type": "agent_started",     "ts": "2026-05-25T16:56:04Z", "agent": "Competition Analyst",    "message": "Evaluating competitive landscape and moat" },
+    { "id": "l-14", "type": "agent_started",     "ts": "2026-05-25T16:56:04Z", "agent": "Team Analyst",           "message": "Evaluating founder backgrounds and domain expertise" },
+    { "id": "l-15", "type": "agent_started",     "ts": "2026-05-25T16:56:04Z", "agent": "Traction Analyst",       "message": "Evaluating metrics, growth, and customer validation" },
+    { "id": "l-16", "type": "tool_called",        "ts": "2026-05-25T16:56:08Z", "agent": "Market Analyst",  "tool": "web_search", "message": "Web Search · \"SaaS TAM sizing methodology B2B 2025\"" },
+    { "id": "l-17", "type": "tool_called",        "ts": "2026-05-25T16:56:14Z", "agent": "Competition Analyst", "tool": "web_search", "message": "Web Search · \"enterprise workflow automation competitive landscape\"" },
+    { "id": "l-18", "type": "agent_completed",   "ts": "2026-05-25T16:56:36Z", "agent": "Team Analyst",           "duration_ms": 540,  "message": "Score 8.5/10 · strong technical depth, missing enterprise sales" },
+    { "id": "l-19", "type": "agent_completed",   "ts": "2026-05-25T16:56:37Z", "agent": "Solution Analyst",       "duration_ms": 588,  "message": "Score 7.8/10 · clear differentiation, feasibility validated" },
+    { "id": "l-20", "type": "agent_completed",   "ts": "2026-05-25T16:56:38Z", "agent": "GTM Analyst",            "duration_ms": 640,  "message": "Score 6.5/10 · channel strategy sound, timeline aggressive" },
+    { "id": "l-21", "type": "agent_completed",   "ts": "2026-05-25T16:56:39Z", "agent": "Traction Analyst",       "duration_ms": 565,  "message": "Score 5.8/10 · good pilots, no retained revenue cohort or CAC/LTV" },
+    { "id": "l-22", "type": "agent_completed",   "ts": "2026-05-25T16:56:40Z", "agent": "Business Model Analyst", "duration_ms": 690,  "message": "Score 7.1/10 · SaaS model solid, unit economics need refinement" },
+    { "id": "l-23", "type": "agent_completed",   "ts": "2026-05-25T16:56:41Z", "agent": "Problem Analyst",        "duration_ms": 620,  "message": "Score 8.2/10 · real pain, strong buyer validation with 3 LOIs" },
+    { "id": "l-24", "type": "agent_completed",   "ts": "2026-05-25T16:56:43Z", "agent": "Market Analyst",         "duration_ms": 760,  "message": "Score 7.4/10 · TAM methodology credible, $4.2B well-scoped" },
+    { "id": "l-25", "type": "agent_completed",   "ts": "2026-05-25T16:56:47Z", "agent": "Competition Analyst",    "duration_ms": 710,  "message": "Score 6.9/10 · moat defensible but 2 well-funded incumbents" },
+    { "id": "l-26", "type": "parallel_complete", "ts": "2026-05-25T16:56:47Z",                                    "message": "All 8 analysts completed · Aggregator unblocked" },
+    { "id": "l-27", "type": "agent_started",     "ts": "2026-05-25T16:56:47Z", "agent": "Aggregator",             "message": "Synthesizing 8 analyst reports into final investor memo" },
+    { "id": "l-28", "type": "agent_completed",   "ts": "2026-05-25T16:57:58Z", "agent": "Aggregator",             "duration_ms": 2100, "message": "Overall score 7.4/10 · recommend proceed pending revenue validation" },
+    { "id": "l-29", "type": "workflow_completed","ts": "2026-05-25T16:58:00Z",                                    "message": "Workflow completed · 2m 16s · $0.0789 · 29,695 tokens" }
+  ],
+
+  "messages": [
+    { "id": "msg-001", "from_agent": "Coordinator",      "to_agent": "Extractor",   "content": "Received TechStartup_v3.pdf from Telegram. Forwarding the file and investor-analysis request for structured extraction.", "timestamp": "2026-05-25T16:55:45Z" },
+    { "id": "msg-002", "from_agent": "Extractor",        "to_agent": "Problem Analyst", "content": "Parsed 18 slides. Extracted problem, buyer pain, market size, solution, traction, financials, team, and competition sections.", "timestamp": "2026-05-25T16:56:02Z" },
+    { "id": "msg-003", "from_agent": "Extractor",        "to_agent": "Market Analyst",  "content": "Market slide claims $4.2B TAM, $820M SAM, $95M initial SOM. Methodology references bottom-up seat pricing and 42k target accounts.", "timestamp": "2026-05-25T16:56:03Z" },
+    { "id": "msg-004", "from_agent": "Team Analyst",     "to_agent": "Aggregator",      "content": "Team score 8.5/10. Strong technical depth and domain credibility. Missing senior enterprise sales experience.", "timestamp": "2026-05-25T16:56:41Z" },
+    { "id": "msg-005", "from_agent": "Traction Analyst", "to_agent": "Aggregator",      "content": "Traction score 5.8/10. Good pilots and waitlist growth, but no retained revenue cohort or CAC/LTV evidence yet.", "timestamp": "2026-05-25T16:56:47Z" },
+    { "id": "msg-006", "from_agent": "Aggregator",       "to_agent": "Coordinator",     "content": "Final investor report complete. Overall score 7.4/10 with recommendation to proceed if revenue validation improves.", "timestamp": "2026-05-25T16:57:58Z" }
+  ],
+
+  "conversation": [
+    { "role": "user", "content": "Here is the pitch deck for TechStartup Inc. Analyze this from an investor's perspective.", "timestamp": "2026-05-25T16:55:42Z" },
+    { "role": "bot",  "content": "Got it. Running the pitch deck through the investor analysis workflow.", "timestamp": "2026-05-25T16:55:45Z" },
+    { "role": "bot",  "content": "Analysis complete. Overall score: 7.4/10.\n\nTop strengths: technical team, clear market framing, defensible IP.\n\nRed flags: CAC/LTV missing, limited retained revenue, burn rate unclear.\n\nRecommendation: promising seed candidate after stronger traction validation.", "timestamp": "2026-05-25T16:58:00Z" }
+  ],
+
+  "token_usage": [
+    { "agent_id": "agt-coordinator",    "agent_name": "Coordinator",            "input_tokens": 512,  "output_tokens": 138,  "cost_usd": 0.0042, "latency_ms": 234  },
+    { "agent_id": "agt-extractor",      "agent_name": "Extractor",              "input_tokens": 5200, "output_tokens": 1180, "cost_usd": 0.0218, "latency_ms": 1840 },
+    { "agent_id": "agt-problem",        "agent_name": "Problem Analyst",        "input_tokens": 1080, "output_tokens": 410,  "cost_usd": 0.0038, "latency_ms": 620  },
+    { "agent_id": "agt-solution",       "agent_name": "Solution Analyst",       "input_tokens": 990,  "output_tokens": 390,  "cost_usd": 0.0034, "latency_ms": 588  },
+    { "agent_id": "agt-market",         "agent_name": "Market Analyst",         "input_tokens": 1320, "output_tokens": 520,  "cost_usd": 0.0059, "latency_ms": 760  },
+    { "agent_id": "agt-business-model", "agent_name": "Business Model Analyst", "input_tokens": 1190, "output_tokens": 455,  "cost_usd": 0.0022, "latency_ms": 690  },
+    { "agent_id": "agt-gtm",            "agent_name": "GTM Analyst",            "input_tokens": 1040, "output_tokens": 430,  "cost_usd": 0.0036, "latency_ms": 640  },
+    { "agent_id": "agt-competition",    "agent_name": "Competition Analyst",    "input_tokens": 1250, "output_tokens": 610,  "cost_usd": 0.0019, "latency_ms": 710  },
+    { "agent_id": "agt-team",           "agent_name": "Team Analyst",           "input_tokens": 870,  "output_tokens": 320,  "cost_usd": 0.0025, "latency_ms": 540  },
+    { "agent_id": "agt-traction",       "agent_name": "Traction Analyst",       "input_tokens": 980,  "output_tokens": 360,  "cost_usd": 0.0031, "latency_ms": 565  },
+    { "agent_id": "agt-aggregator",     "agent_name": "Aggregator",             "input_tokens": 4820, "output_tokens": 1450, "cost_usd": 0.0265, "latency_ms": 2100 }
+  ],
+
+  "totals": {
+    "total_tokens": 29695,
+    "total_cost_usd": 0.0789,
+    "total_duration_ms": 136000
+  }
+}

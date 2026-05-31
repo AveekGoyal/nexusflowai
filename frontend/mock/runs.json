@@ -1,0 +1,29 @@
+[
+  {
+    "id": "run-001",
+    "workflow_id": "wf-pitch",
+    "status": "completed",
+    "triggered_by": "telegram",
+    "started_at": "2026-05-25T16:55:44Z",
+    "ended_at": "2026-05-25T16:58:00Z",
+    "duration": "2m 16s"
+  },
+  {
+    "id": "run-002",
+    "workflow_id": "wf-pitch",
+    "status": "running",
+    "triggered_by": "telegram",
+    "started_at": "2026-05-25T17:08:12Z",
+    "ended_at": null,
+    "duration": "running"
+  },
+  {
+    "id": "run-003",
+    "workflow_id": "wf-pitch",
+    "status": "failed",
+    "triggered_by": "manual",
+    "started_at": "2026-05-25T15:45:10Z",
+    "ended_at": "2026-05-25T15:45:42Z",
+    "duration": "32s"
+  }
+]

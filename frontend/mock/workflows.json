@@ -1,0 +1,72 @@
+[
+  {
+    "id": "wf-pitch",
+    "name": "Pitch Deck Analyzer",
+    "status": "active",
+    "agent_count": 11,
+    "last_run": "5 min ago",
+    "last_run_at": "2026-05-25T16:58:00Z",
+    "triggered_by": "telegram",
+    "created_at": "2026-05-20T09:00:00Z",
+    "updated_at": "2026-05-25T16:58:00Z",
+    "graph_definition": {
+      "entry_node": "coordinator",
+      "nodes": [
+        { "id": "coordinator",           "agent_id": "agt-coordinator",    "position": { "x": 60,   "y": 250 } },
+        { "id": "extractor",             "agent_id": "agt-extractor",      "position": { "x": 390,  "y": 250 } },
+        { "id": "problem_analyst",       "agent_id": "agt-problem",        "position": { "x": 750,  "y": 20  } },
+        { "id": "solution_analyst",      "agent_id": "agt-solution",       "position": { "x": 750,  "y": 140 } },
+        { "id": "market_analyst",        "agent_id": "agt-market",         "position": { "x": 750,  "y": 260 } },
+        { "id": "business_model_analyst","agent_id": "agt-business-model", "position": { "x": 750,  "y": 380 } },
+        { "id": "gtm_analyst",           "agent_id": "agt-gtm",            "position": { "x": 750,  "y": 500 } },
+        { "id": "competition_analyst",   "agent_id": "agt-competition",    "position": { "x": 750,  "y": 620 } },
+        { "id": "team_analyst",          "agent_id": "agt-team",           "position": { "x": 750,  "y": 740 } },
+        { "id": "traction_analyst",      "agent_id": "agt-traction",       "position": { "x": 750,  "y": 860 } },
+        { "id": "aggregator",            "agent_id": "agt-aggregator",     "position": { "x": 1120, "y": 430 },
+          "wait_for": ["problem_analyst","solution_analyst","market_analyst","business_model_analyst","gtm_analyst","competition_analyst","team_analyst","traction_analyst"] }
+      ],
+      "edges": [
+        { "id": "edge-coordinator-extractor",    "from": "coordinator",          "to": "extractor",             "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-extractor-problem",        "from": "extractor",            "to": "problem_analyst",       "condition": { "type": "always" }, "execution": "parallel"   },
+        { "id": "edge-extractor-solution",       "from": "extractor",            "to": "solution_analyst",      "condition": { "type": "always" }, "execution": "parallel"   },
+        { "id": "edge-extractor-market",         "from": "extractor",            "to": "market_analyst",        "condition": { "type": "always" }, "execution": "parallel"   },
+        { "id": "edge-extractor-business-model", "from": "extractor",            "to": "business_model_analyst","condition": { "type": "always" }, "execution": "parallel"   },
+        { "id": "edge-extractor-gtm",            "from": "extractor",            "to": "gtm_analyst",           "condition": { "type": "always" }, "execution": "parallel"   },
+        { "id": "edge-extractor-competition",    "from": "extractor",            "to": "competition_analyst",   "condition": { "type": "always" }, "execution": "parallel"   },
+        { "id": "edge-extractor-team",           "from": "extractor",            "to": "team_analyst",          "condition": { "type": "always" }, "execution": "parallel"   },
+        { "id": "edge-extractor-traction",       "from": "extractor",            "to": "traction_analyst",      "condition": { "type": "always" }, "execution": "parallel"   },
+        { "id": "edge-problem-aggregator",       "from": "problem_analyst",      "to": "aggregator",            "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-solution-aggregator",      "from": "solution_analyst",     "to": "aggregator",            "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-market-aggregator",        "from": "market_analyst",       "to": "aggregator",            "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-business-model-aggregator","from": "business_model_analyst","to": "aggregator",           "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-gtm-aggregator",           "from": "gtm_analyst",          "to": "aggregator",            "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-competition-aggregator",   "from": "competition_analyst",  "to": "aggregator",            "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-team-aggregator",          "from": "team_analyst",         "to": "aggregator",            "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-traction-aggregator",      "from": "traction_analyst",     "to": "aggregator",            "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-aggregator-end",           "from": "aggregator",           "to": "END",                   "condition": { "type": "always" }, "execution": "sequential" }
+      ]
+    }
+  },
+  {
+    "id": "wf-study",
+    "name": "Study Assistant",
+    "status": "inactive",
+    "agent_count": 2,
+    "last_run": "3 days ago",
+    "last_run_at": "2026-05-22T11:15:00Z",
+    "triggered_by": "manual",
+    "created_at": "2026-05-21T10:30:00Z",
+    "updated_at": "2026-05-22T11:15:00Z",
+    "graph_definition": {
+      "entry_node": "tutor",
+      "nodes": [
+        { "id": "tutor",          "agent_id": "agt-tutor",          "position": { "x": 120, "y": 220 } },
+        { "id": "learning_coach", "agent_id": "agt-learning-coach", "position": { "x": 480, "y": 220 } }
+      ],
+      "edges": [
+        { "id": "edge-tutor-coach", "from": "tutor",          "to": "learning_coach", "condition": { "type": "always" }, "execution": "sequential" },
+        { "id": "edge-coach-end",   "from": "learning_coach", "to": "END",            "condition": { "type": "always" }, "execution": "sequential" }
+      ]
+    }
+  }
+]

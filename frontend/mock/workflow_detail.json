@@ -1,0 +1,57 @@
+{
+  "id": "wf-pitch",
+  "name": "Pitch Deck Analyzer",
+  "status": "active",
+  "created_at": "2026-05-20T09:00:00Z",
+  "updated_at": "2026-05-25T16:58:00Z",
+  "graph_definition": {
+    "entry_node": "coordinator",
+    "nodes": [
+      { "id": "coordinator", "agent_id": "agt-coordinator", "position": { "x": 60, "y": 250 } },
+      { "id": "extractor", "agent_id": "agt-extractor", "position": { "x": 390, "y": 250 } },
+      { "id": "problem_analyst", "agent_id": "agt-problem", "position": { "x": 1045, "y": -154 } },
+      { "id": "solution_analyst", "agent_id": "agt-solution", "position": { "x": 1036, "y": 64 } },
+      { "id": "market_analyst", "agent_id": "agt-market", "position": { "x": 1037, "y": 252 } },
+      { "id": "business_model_analyst", "agent_id": "agt-business-model", "position": { "x": 1029, "y": 448 } },
+      { "id": "gtm_analyst", "agent_id": "agt-gtm", "position": { "x": 1023, "y": 634 } },
+      { "id": "competition_analyst", "agent_id": "agt-competition", "position": { "x": 1018, "y": 826 } },
+      { "id": "team_analyst", "agent_id": "agt-team", "position": { "x": 1015, "y": 1012 } },
+      { "id": "traction_analyst", "agent_id": "agt-traction", "position": { "x": 1012, "y": 1179 } },
+      {
+        "id": "aggregator",
+        "agent_id": "agt-aggregator",
+        "position": { "x": 1703, "y": 449 },
+        "wait_for": [
+          "problem_analyst",
+          "solution_analyst",
+          "market_analyst",
+          "business_model_analyst",
+          "gtm_analyst",
+          "competition_analyst",
+          "team_analyst",
+          "traction_analyst"
+        ]
+      }
+    ],
+    "edges": [
+      { "id": "edge-coordinator-extractor", "from": "coordinator", "to": "extractor", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-extractor-problem", "from": "extractor", "to": "problem_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+      { "id": "edge-extractor-solution", "from": "extractor", "to": "solution_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+      { "id": "edge-extractor-market", "from": "extractor", "to": "market_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+      { "id": "edge-extractor-business-model", "from": "extractor", "to": "business_model_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+      { "id": "edge-extractor-gtm", "from": "extractor", "to": "gtm_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+      { "id": "edge-extractor-competition", "from": "extractor", "to": "competition_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+      { "id": "edge-extractor-team", "from": "extractor", "to": "team_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+      { "id": "edge-extractor-traction", "from": "extractor", "to": "traction_analyst", "condition": { "type": "always" }, "execution": "parallel" },
+      { "id": "edge-problem-aggregator", "from": "problem_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-solution-aggregator", "from": "solution_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-market-aggregator", "from": "market_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-business-model-aggregator", "from": "business_model_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-gtm-aggregator", "from": "gtm_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-competition-aggregator", "from": "competition_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-team-aggregator", "from": "team_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-traction-aggregator", "from": "traction_analyst", "to": "aggregator", "condition": { "type": "always" }, "execution": "sequential" },
+      { "id": "edge-aggregator-end", "from": "aggregator", "to": "END", "condition": { "type": "always" }, "execution": "sequential" }
+    ]
+  }
+}

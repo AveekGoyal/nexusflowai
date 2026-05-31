@@ -1,0 +1,26 @@
+[
+  {
+    "id": "doc-econ-ch1",
+    "agent_id": "agt-tutor",
+    "filename": "economics_chapter1.pdf",
+    "file_path": "/mock/uploads/economics_chapter1.pdf",
+    "status": "indexed",
+    "uploaded_at": "2026-05-22T10:00:00Z"
+  },
+  {
+    "id": "doc-macro-notes",
+    "agent_id": "agt-tutor",
+    "filename": "macro_notes.pdf",
+    "file_path": "/mock/uploads/macro_notes.pdf",
+    "status": "indexed",
+    "uploaded_at": "2026-05-22T10:08:00Z"
+  },
+  {
+    "id": "doc-demand-curves",
+    "agent_id": "agt-tutor",
+    "filename": "demand_curves_scanned.pdf",
+    "file_path": "/mock/uploads/demand_curves_scanned.pdf",
+    "status": "failed",
+    "uploaded_at": "2026-05-22T10:22:00Z"
+  }
+]
